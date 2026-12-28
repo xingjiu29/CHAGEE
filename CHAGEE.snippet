@@ -1,0 +1,15 @@
+#!name = 霸王茶姬去广告
+#!desc = 适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点(不推荐大陆APP使用本插件）
+#!author = 杏九
+#!homepage = https://t.me/XinG9102
+#!date = 2026-12-28
+
+host, upload-tracking-cn.chagee.com, reject
+host, logger.qmai.cn, reject
+
+^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/catering(?:2-apiserver)?\/advertising\/ad\/advertiseExpose(\?|$) url reject-200
+^https?:\/\/gw\.chagee\.com\/(?:chagee-navigation-web\/api\/navigation\/decoration\/(?:adslot\/query|pageInfo)|chagee-airhub-config-server\/chagee-airhub-config-server\/config\/queryList)(\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+^https?:\/\/(?:miniapp|webapiga)\.qmai\.cn\/web\/(?:catering(?:2-apiserver)?\/(?:advertising\/(?:ad\/advertiseInfo(?:-bw)?|pop-coupon\/detail)|design\/(?:homePage-Config|config-profile))|account-center\/design\/config-profile|cmk-center\/marketing\/canvas\/advert-status)(\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+^https?:\/\/api-sea\.chagee\.com\/api\/(?:promotion-web\/(?:adv\/page-show|newcomer\/show-img)|navigation\/shoppingGuide\/homePage|marketing-activity-web\/collection-activity\/show-activity)(\?|$) url script-response-body https://raw.githubusercontent.com/xingjiu29/CHAGEE/refs/heads/main/CHAGEE.js
+
+hostname = gw.chagee.com, api-sea.chagee.com, miniapp.qmai.cn, webapiga.qmai.cn
